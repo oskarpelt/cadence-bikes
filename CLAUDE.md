@@ -6,7 +6,19 @@ Guidance for Claude Code when working in this repository.
 
 Cadence Bikes is a synthetic Helsinki e-bike subscription and service company. This repo is an internal AI assistant for its staff: it answers questions from company documents with citations, runs guarded read-only SQL over business data, and takes approved actions. All data is synthetic.
 
-Status: skeleton only. There is no application code or infrastructure yet; the layout below is the plan.
+Status: early. Only the synthetic data model exists (`projects/data-gen`, `docs/data-model.md`); the rest of the layout below is the plan.
+
+## Commands
+
+Run from `projects/data-gen/` (uses uv):
+
+```bash
+uv sync                  # install dependencies
+uv run ruff format .     # format
+uv run ruff check .      # lint
+uv run mypy src test     # type check (strict)
+uv run pytest            # unit tests
+```
 
 ## Planned layout
 
