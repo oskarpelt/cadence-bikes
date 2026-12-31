@@ -28,6 +28,6 @@ class Ticket(Record):
     component: Component | None
     priority: TicketPriority
     status: TicketStatus
-    subject: str
+    subject: str = pii_field()
     body: str = pii_field()
-    resolution: str | None
+    resolution: str | None = pii_field()

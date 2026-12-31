@@ -4,17 +4,17 @@ from typing import Annotated
 
 from pydantic import Field, StringConstraints
 
-CustomerId = Annotated[str, StringConstraints(pattern=r"^CUS-\d{6}$")]
-ModelId = Annotated[str, StringConstraints(pattern=r"^MOD-\d{3}$")]
-BikeId = Annotated[str, StringConstraints(pattern=r"^BIK-\d{6}$")]
-BatchId = Annotated[str, StringConstraints(pattern=r"^BAT-\d{4}$")]
-SubscriptionId = Annotated[str, StringConstraints(pattern=r"^SUB-\d{6}$")]
-WorkshopId = Annotated[str, StringConstraints(pattern=r"^WSH-\d{3}$")]
-VisitId = Annotated[str, StringConstraints(pattern=r"^VIS-\d{7}$")]
-TicketId = Annotated[str, StringConstraints(pattern=r"^TCK-\d{6}$")]
-InvoiceId = Annotated[str, StringConstraints(pattern=r"^INV-\d{7}$")]
-InventoryId = Annotated[str, StringConstraints(pattern=r"^INVT-\d{5}$")]
-DocumentId = Annotated[str, StringConstraints(pattern=r"^DOC-\d{3}$")]
+CustomerId = Annotated[str, StringConstraints(pattern=r"^CUS-[0-9]{6}$")]
+ModelId = Annotated[str, StringConstraints(pattern=r"^MOD-[0-9]{3}$")]
+BikeId = Annotated[str, StringConstraints(pattern=r"^BIK-[0-9]{6}$")]
+BatchId = Annotated[str, StringConstraints(pattern=r"^BAT-[0-9]{4}$")]
+SubscriptionId = Annotated[str, StringConstraints(pattern=r"^SUB-[0-9]{6}$")]
+WorkshopId = Annotated[str, StringConstraints(pattern=r"^WSH-[0-9]{3}$")]
+VisitId = Annotated[str, StringConstraints(pattern=r"^VIS-[0-9]{7}$")]
+TicketId = Annotated[str, StringConstraints(pattern=r"^TCK-[0-9]{6}$")]
+InvoiceId = Annotated[str, StringConstraints(pattern=r"^INV-[0-9]{7}$")]
+InventoryId = Annotated[str, StringConstraints(pattern=r"^INVT-[0-9]{5}$")]
+DocumentId = Annotated[str, StringConstraints(pattern=r"^DOC-[0-9]{3}$")]
 
 Money = Annotated[Decimal, Field(ge=0, decimal_places=2)]
 

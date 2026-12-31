@@ -24,7 +24,7 @@ documents (metadata for the text documents)
 | service_visits | table | internal | opened and completed times give the repair duration |
 | inventory | table | internal | parts on hand per workshop |
 | invoices | table | confidential | |
-| tickets | JSON | confidential | free-text body is PII |
+| tickets | JSON | confidential | subject, body and resolution are PII |
 | documents | metadata | internal | `access_level` is per document |
 
 ## Design choices

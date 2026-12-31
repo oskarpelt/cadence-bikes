@@ -9,19 +9,7 @@ from cadence_datagen.record import Record, pii_field_names
 from cadence_datagen.tables import Customer, ServiceVisit, Subscription
 from cadence_datagen.types import Classification, Component, Plan, SubscriptionStatus
 
-ALL_RECORD_TYPES: list[type[Record]] = [
-    tables.Customer,
-    tables.BikeModel,
-    tables.PartsBatch,
-    tables.Bike,
-    tables.Subscription,
-    tables.Workshop,
-    tables.ServiceVisit,
-    tables.InventoryItem,
-    tables.Invoice,
-    tickets.Ticket,
-    documents.DocumentMeta,
-]
+ALL_RECORD_TYPES: list[type[Record]] = Record.__subclasses__()
 
 
 def make_customer(**overrides: object) -> Customer:
@@ -35,6 +23,20 @@ def make_customer(**overrides: object) -> Customer:
         "marketing_consent": True,
     }
     return Customer.model_validate(fields | overrides)
+
+
+def make_subscription(**overrides: object) -> Subscription:
+    fields: dict[str, object] = {
+        "subscription_id": "SUB-000001",
+        "customer_id": "CUS-000001",
+        "bike_id": "BIK-000001",
+        "plan": Plan.PLUS,
+        "start_date": date(2026, 1, 1),
+        "end_date": date(2026, 2, 1),
+        "monthly_fee_eur": Decimal("59.00"),
+        "status": SubscriptionStatus.ENDED,
+    }
+    return Subscription.model_validate(fields | overrides)
 
 
 def make_visit(**overrides: object) -> ServiceVisit:
@@ -53,6 +55,11 @@ def make_visit(**overrides: object) -> ServiceVisit:
     return ServiceVisit.model_validate(fields | overrides)
 
 
+def test_record_types_are_collected_from_every_module() -> None:
+    collected = set(ALL_RECORD_TYPES)
+    assert {tables.Customer, tickets.Ticket, documents.DocumentMeta} <= collected
+
+
 @pytest.mark.parametrize("record_type", ALL_RECORD_TYPES)
 def test_every_record_type_declares_a_classification(record_type: type[Record]) -> None:
     assert isinstance(record_type.classification, Classification)
@@ -62,8 +69,8 @@ def test_customer_contact_fields_are_marked_as_pii() -> None:
     assert pii_field_names(Customer) == ["full_name", "email", "phone"]
 
 
-def test_ticket_body_is_marked_as_pii() -> None:
-    assert pii_field_names(tickets.Ticket) == ["body"]
+def test_ticket_free_text_fields_are_marked_as_pii() -> None:
+    assert pii_field_names(tickets.Ticket) == ["subject", "body", "resolution"]
 
 
 def test_tables_without_personal_data_have_no_pii_fields() -> None:
@@ -88,16 +95,22 @@ def test_records_are_immutable() -> None:
 
 def test_subscription_cannot_end_before_it_starts() -> None:
     with pytest.raises(ValidationError):
-        Subscription(
-            subscription_id="SUB-000001",
-            customer_id="CUS-000001",
-            bike_id="BIK-000001",
-            plan=Plan.PLUS,
-            start_date=date(2026, 2, 1),
-            end_date=date(2026, 1, 1),
-            monthly_fee_eur=Decimal("59.00"),
-            status=SubscriptionStatus.ENDED,
-        )
+        make_subscription(end_date=date(2025, 12, 1))
+
+
+def test_ended_subscription_requires_an_end_date() -> None:
+    with pytest.raises(ValidationError):
+        make_subscription(status=SubscriptionStatus.ENDED, end_date=None)
+
+
+def test_subscription_that_has_not_ended_cannot_have_an_end_date() -> None:
+    with pytest.raises(ValidationError):
+        make_subscription(status=SubscriptionStatus.ACTIVE, end_date=date(2026, 6, 1))
+
+
+def test_ids_reject_non_ascii_digits() -> None:
+    with pytest.raises(ValidationError):
+        make_customer(customer_id="CUS-\u0660\u0660\u0660\u0660\u0660\u0661")
 
 
 def test_visit_cannot_complete_before_it_opens() -> None:

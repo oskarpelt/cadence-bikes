@@ -78,7 +78,12 @@ class Subscription(Record):
     status: SubscriptionStatus
 
     @model_validator(mode="after")
-    def end_is_not_before_start(self) -> Self:
+    def end_date_agrees_with_status(self) -> Self:
+        has_ended = self.status is SubscriptionStatus.ENDED
+        if has_ended and self.end_date is None:
+            raise ValueError(f"{self.subscription_id}: an ended subscription needs an end_date")
+        if not has_ended and self.end_date is not None:
+            raise ValueError(f"{self.subscription_id}: only an ended subscription has an end_date")
         if self.end_date is not None and self.end_date < self.start_date:
             raise ValueError(f"{self.subscription_id}: end_date is before start_date")
         return self
