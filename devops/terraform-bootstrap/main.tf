@@ -4,8 +4,7 @@ provider "aws" {
 
   default_tags {
     tags = {
-      project     = "cadence-bikes"
-      cadence     = "true"
+      project     = "cadence"
       environment = "dev"
       stack       = "bootstrap"
       temporary   = "false"
