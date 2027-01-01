@@ -6,7 +6,7 @@ Guidance for Claude Code when working in this repository.
 
 Cadence Bikes is a synthetic Helsinki e-bike subscription and service company. This repo is an internal AI assistant for its staff: it answers questions from company documents with citations, runs guarded read-only SQL over business data, and takes approved actions. All data is synthetic.
 
-Status: early. `projects/data-gen` holds the synthetic data model and generators (see `docs/data-model.md`). `datasets/sample/` holds the first sample documents and a golden question set (see `docs/golden-set.md`). The rest of the layout below is the plan.
+Status: early. `projects/data-gen` holds the synthetic data model and generators (see `docs/data-model.md`). `datasets/sample/` holds the first sample documents and a golden question set (see `docs/golden-set.md`). `devops/terraform-bootstrap` defines the state bucket (not yet applied); operating rules are in `docs/operations.md`. The rest of the layout below is the plan.
 
 ## Commands
 
