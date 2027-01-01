@@ -39,5 +39,5 @@ These add to `coding-guidelines.md`; they do not replace it.
 
 - One file per resource group (`s3.tf`, `lambda-<name>.tf`, `state-machine.tf`); state machines as `.asl.json`
 - Stacks separated by lifecycle (bootstrap, core, app, temp-*); expensive resources only in `temp-*` stacks or behind a variable that defaults to off
-- Consistent tags (`project`, `environment`, `stack`, `temporary`) set as provider default tags, with `project = "cadence"` on every resource; no secrets in code
+- Consistent tags (`project`, `stack`, `temporary`) set as provider default tags, with `project = "cadence"` on every resource; no secrets in code
 - Document each stack's teardown steps in `docs/operations.md`

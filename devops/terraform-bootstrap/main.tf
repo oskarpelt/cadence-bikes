@@ -4,10 +4,9 @@ provider "aws" {
 
   default_tags {
     tags = {
-      project     = "cadence"
-      environment = "dev"
-      stack       = "bootstrap"
-      temporary   = "false"
+      project   = "cadence"
+      stack     = "bootstrap"
+      temporary = "false"
     }
   }
 }
