@@ -3,7 +3,10 @@ name = "cadence-datagen"
 version = "0.1.0"
 description = "Synthetic data model and generators for Cadence Bikes"
 requires-python = ">=3.12"
-dependencies = ["pydantic>=2.7"]
+dependencies = [
+    "faker>=40.83.0",
+    "pydantic>=2.7",
+]
 
 [dependency-groups]
 dev = ["mypy>=1.10", "pytest>=8", "ruff>=0.5"]
