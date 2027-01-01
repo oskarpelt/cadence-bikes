@@ -6,7 +6,7 @@ Guidance for Claude Code when working in this repository.
 
 Cadence Bikes is a synthetic Helsinki e-bike subscription and service company. This repo is an internal AI assistant for its staff: it answers questions from company documents with citations, runs guarded read-only SQL over business data, and takes approved actions. All data is synthetic.
 
-Status: early. Only the synthetic data model exists (`projects/data-gen`, `docs/data-model.md`); the rest of the layout below is the plan.
+Status: early. Only the synthetic data model and the first generators (customers, bikes, subscriptions) exist in `projects/data-gen` (see `docs/data-model.md`); the rest of the layout below is the plan.
 
 ## Commands
 
